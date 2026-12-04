@@ -45,7 +45,7 @@ from docx_kit import (
 
 REPO = Path(__file__).resolve().parent.parent
 VIDEO_SRC = Path.home() / "Documents" / "SAP" / "Supply_Chain_Ontology_Walkthrough.mp4"
-KIT = Path.home() / "Documents" / "SAP" / "Supply_Chain_Ontology_Presales_Kit"
+KIT = Path.home() / "Documents" / "SAP" / "Presales_Kits" / "Supply_Chain_Ontology_Presales_Kit"
 
 
 def kit_video(src):

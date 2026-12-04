@@ -29,7 +29,7 @@ import facts  # noqa: E402
 from facts import money  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-KIT = Path.home() / "Documents" / "SAP" / "Supply_Chain_Ontology_Presales_Kit"
+KIT = Path.home() / "Documents" / "SAP" / "Presales_Kits" / "Supply_Chain_Ontology_Presales_Kit"
 VIDEO = Path.home() / "Documents" / "SAP" / "Supply_Chain_Ontology_Walkthrough.mp4"
 SHOTS = REPO / "tools" / ".presales_shots"   # cache, deliberately outside the kit
 
