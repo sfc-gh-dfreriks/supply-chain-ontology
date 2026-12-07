@@ -107,6 +107,24 @@ if the ontology has changed.
 
 ## Presales kit
 
+The kit is published in [`presales_kit/`](presales_kit/) (12 files; all data is synthetic). The builders write to
+`~/Documents/SAP/Presales_Kits/Supply_Chain_Ontology_Presales_Kit/`; copy the result into `presales_kit/` and commit after a rebuild.
+
+| File | What it is |
+|---|---|
+| [`00_Presales_Overview.pptx`](presales_kit/00_Presales_Overview.pptx) | Overview deck for the customer conversation |
+| [`00_START_HERE.docx`](presales_kit/00_START_HERE.docx) | What is in the kit and the order to use it |
+| [`01_Management_Summary.docx`](presales_kit/01_Management_Summary.docx) | One-page business summary |
+| [`02_Demo_Scripts_by_Persona.docx`](presales_kit/02_Demo_Scripts_by_Persona.docx) | Click-by-click demo scripts for each persona |
+| [`03_SE_Quick_Start.docx`](presales_kit/03_SE_Quick_Start.docx) | Get the demo running fast |
+| [`04_Walkthrough_Narrated_7min19.mp4`](presales_kit/04_Walkthrough_Narrated_7min19.mp4) | Narrated walkthrough video |
+| [`05_Technical_Handbook.docx`](presales_kit/05_Technical_Handbook.docx) | Technical handbook: how the app is built |
+| [`06_Setup_and_Access.docx`](presales_kit/06_Setup_and_Access.docx) | Accounts, the Native App listing and access |
+| [`07_Background/AI309_Summit_Deck_ExternalShare.pptx`](presales_kit/07_Background/AI309_Summit_Deck_ExternalShare.pptx) | Background: Summit session deck |
+| [`07_Background/Ontology_Layer_Deep_Dive.docx`](presales_kit/07_Background/Ontology_Layer_Deep_Dive.docx) | Background deep dive |
+| [`SAP_Supply_Chain_Ontology_Demo.pptx`](presales_kit/SAP_Supply_Chain_Ontology_Demo.pptx) | Demo deck |
+| [`SAP_Supply_Chain_Ontology_Project_Guide.docx`](presales_kit/SAP_Supply_Chain_Ontology_Project_Guide.docx) | Project guide: build history and decisions |
+
 A separate set of deliverables aimed at a Snowflake SE rather than a customer,
 published to the SAP Partnership Compass page on Seismic. Seismic has no API, so
 the generators write a local folder and the upload is manual.
@@ -116,7 +134,7 @@ python3 tools/build_presales_kit.py   # three Word documents
 python3 tools/build_presales_deck.py  # ten-slide deck, screenshots from the video
 ```
 
-Both write to `~/Documents/SAP/Supply_Chain_Ontology_Presales_Kit/` and read
+Both write to `~/Documents/SAP/Presales_Kits/Supply_Chain_Ontology_Presales_Kit/` and read
 figures from `tools/facts.py`. The kit builder also refreshes its copies of the
 management summary, demo scripts, handbook, demo deck and project guide, so run
 it last.
@@ -224,6 +242,29 @@ Ask Cortex answer for each preset view, lot and concept; follow-up questions and
 custom sliders need the live app.
 
 ---
+
+## Usage attribution
+
+Every Snowflake session the app server opens is tagged, so its use can be tracked in the account's own query history.
+The server (`server/src/services/snowflake.ts`) runs `ALTER SESSION SET QUERY_TAG` on connect with:
+
+```json
+{"wm":"sf_solutions","uc":"supply_chain_ontology","v":"1.0.0","dep":"internal","cmp":"app_server"}
+```
+
+`uc` names the app, `dep` the deployment (`internal` when run in our accounts) and `cmp` the component. The agent `SUPPLY_CHAIN_AGENT` also
+carries the object tag `MFG_ADMIN.USAGE.WC_USE_CASE`, which covers work without a session tag (dynamic-table refreshes,
+agent calls from Snowflake CoWork). To see usage:
+
+```sql
+SELECT DATE_TRUNC(day, START_TIME)::DATE AS day, COUNT(*) AS queries, COUNT(DISTINCT USER_NAME) AS users
+FROM SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY
+WHERE TRY_PARSE_JSON(QUERY_TAG):uc::STRING = 'supply_chain_ontology'
+  AND START_TIME >= DATEADD(day, -30, CURRENT_TIMESTAMP())
+GROUP BY 1 ORDER BY 1;
+```
+
+The tag is attribution, not enforcement, and `ACCOUNT_USAGE` lags by up to about 45 minutes.
 
 ## Refreshing the data
 
