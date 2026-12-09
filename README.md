@@ -65,6 +65,9 @@ In sidebar order; the app opens on Ontology.
 | **Ontology** | The governed Supply Chain domain: graph, each concept's definition, relationships, representations and change history (with a link to Snowsight), and the table of what the app reads through it |
 | **Executive Dashboard** | Operations pulse (OTIF, late cost, operating rate, tool risk, component cover per plant), the governed domain, and the network the scenarios run on |
 | **Snowflake Ontology Details** | Snowsight screenshots of the same domain (graph, list, Supplier and Plant nodes, history), so viewers see where it is defined and approved |
+| **Cortex Sense** | The Cortex Sense context over the supply chain: sources it reads, build state, the drafts it proposed and a coverage heatmap (live only) |
+| **Sense → Ontology** | The governed domain before and after what Sense proposed: new concepts and edits, waiting for a steward (live only) |
+| **Ask with Sense** | The grounding context Sense retrieves for a question, drawn as its path through concepts, tables and columns (live only) |
 | **Ask Cortex** | Questions across the whole supply chain, answered from the governed domain, operations, the digital thread and every preset scenario with its recovery plan; suggested questions are pre-answered on the public site |
 | **Guided Demo** | Eight-step walkthrough of the hurricane scenario, ending in the governed S/4HANA writeback |
 | **Scenario Studio** | Build a disruption from five event types; results bucketed by the response each needs |
@@ -75,6 +78,27 @@ In sidebar order; the app opens on Ontology.
 | **Ask Cortex** (most pages) | A grounded AI_COMPLETE reading of the view on screen, citing the governed definitions |
 
 Old links to `#optimize` open Mitigation & Recovery.
+
+---
+
+## Cortex Sense
+
+The Cortex Sense context `SAP_SUPPLY_CHAIN.PUBLIC.SUPPLY_CHAIN` is bound to the Supply Chain domain. It reads the
+`VW_ONT_*` class views (without the hierarchy helpers `VW_ONT_HIERARCHY_STATS` and `VW_ONT_SUBCLASS_OF`), the tables
+the concepts are represented by (`V_PRODUCES`, `DT_ORDER_FULFILLMENT`, `DT_OPERATING_RATE`, `DT_COMPONENT_COVER`,
+`DT_EQUIPMENT_HEALTH`, `A_WORK_CENTER`) and the semantic views `SUPPLY_CHAIN_BASE` and `SUPPLY_CHAIN_ONTOLOGY_MODEL`
+on `COMPUTE_WH`. Its builds draft into the domain; nothing is published until a steward approves it in Snowsight.
+The three Sense pages read it through `server/src/services/sense.ts` (`/api/sense/*`), read-only, and match the
+Procure to Pay Ontology app. They are **live only**: nothing about the context is baked, so the public site and the
+Native App show a "needs a live connection" note there. Scope changes, rebuilds and approvals happen in Cortex Code
+(`$context-builder`) or Snowsight, never from the app.
+
+**Sense visuals.** The Cortex Sense page opens with an animated flow (sources the context reads, its build state, the
+drafts it proposed) and a coverage heatmap read back from the context, one page per object in scope (the `VW_ONT_*`
+rule is expanded to the views it matches now). Sense → Ontology shows the domain before and after the proposals
+(`/api/sense/graph`); a proposal is placed next to the concept whose representation it names, or the semantic views it
+was drafted from. That placement is inferred, never a relationship Sense drafted. Ask with Sense draws the question's
+path through concepts, tables and matching columns (`/api/sense/trace`).
 
 ---
 
