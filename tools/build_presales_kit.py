@@ -44,7 +44,9 @@ from docx_kit import (
 )
 
 REPO = Path(__file__).resolve().parent.parent
-VIDEO_SRC = Path.home() / "Documents" / "SAP" / "Supply_Chain_Ontology_Walkthrough.mp4"
+VIDEO_SRC = next((p for p in (Path.home() / "Documents" / "SAP" / "Videos" / "Supply_Chain_Ontology_Walkthrough.mp4",
+                               Path.home() / "Documents" / "SAP" / "Supply_Chain_Ontology_Walkthrough.mp4") if p.exists()),
+                 Path.home() / "Documents" / "SAP" / "Videos" / "Supply_Chain_Ontology_Walkthrough.mp4")
 KIT = Path.home() / "Documents" / "SAP" / "Presales_Kits" / "Supply_Chain_Ontology_Presales_Kit"
 
 
@@ -599,6 +601,16 @@ def build_quick_start(X, sc, network):
     agent_search_section(doc, facts.agent_search())
     writeback_section(doc, facts.writeback())
 
+    h1(doc, "Cortex Sense, when the room asks about agents")
+    body(doc, "Three pages show the context layer under the agents. Run them from the local app: they read the "
+              "live Cortex Sense context and are not in the public site or the Native App.")
+    bullet(doc, "Cortex Sense (#sense): what the context reads, its build state and a coverage heatmap. The line: "
+                "the ontology says what things mean, Sense indexes where the data is so agents get it right first time.")
+    bullet(doc, "Sense → Ontology (#sense-drafts): what Sense proposed back to the Supply Chain domain. Nothing is "
+                "published until a steward approves it in Snowsight.")
+    bullet(doc, "Ask with Sense (#sense-ask): ask Which customers received a component lot, and through which system serials? and show the grounding an agent "
+                "receives before it writes SQL. It is retrieved context, not an answer.")
+
     h1(doc, "Discovery questions")
     body(doc, "Ask these before you demo. They tell you which scenario to run and whether this qualifies.")
     bullet(doc, "When a site went down in the last two years, how long did it take you to work out what else stopped?")
@@ -708,8 +720,8 @@ def build_setup(X, sc, network):
         [
             [
                 "Public web build",
-                "All nine pages and the nine preset scenarios from pre-baked "
-                "snapshots. No Ask Cortex, AI briefing or custom disruptions. No "
+                "Every page and the nine preset scenarios from pre-baked "
+                "snapshots. No Ask Cortex, AI briefing, Cortex Sense or custom disruptions. No "
                 "credentials, no customer data.",
                 "Nothing — open the URL",
             ],
@@ -810,6 +822,14 @@ def build_setup(X, sc, network):
 
     agent_search_section(doc, facts.agent_search())
     writeback_section(doc, facts.writeback())
+
+    h1(doc, "Cortex Sense (live only)")
+    body(doc, "The context SAP_SUPPLY_CHAIN.PUBLIC.SUPPLY_CHAIN is bound to the Supply Chain domain and builds on COMPUTE_WH. "
+              "The Cortex Sense, Sense → Ontology and Ask with Sense pages read it live and read-only; "
+              "the public site and the Native App show a needs-a-live-connection note there.")
+    bullet(doc, "Change scope or rebuild in Cortex Code with $context-builder, never from the app.")
+    bullet(doc, "Approve or reject what it proposed in Snowsight, under Business Ontology, Supply Chain domain, drafts.")
+    bullet(doc, "Before the first build finishes the pages show the scope and 'not started'; that is expected.")
 
     h1(doc, "Refreshing")
     body(

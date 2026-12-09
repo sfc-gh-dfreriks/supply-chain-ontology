@@ -56,6 +56,7 @@ SHOTS_SPEC = {
     "mitigation": ("#mitigation", 0),
     "plan": ("#mitigation", 1100),
     "ontology": ("#model", 0),
+    "sense": ("#sense", 0),
 }
 PRESET = "hurricane-austin"
 
@@ -82,6 +83,8 @@ def capture_shots():
         for name, (route, scroll) in SHOTS_SPEC.items():
             pg.goto(APP + route)
             pg.wait_for_timeout(5000)
+            if name == "sense":
+                pg.wait_for_timeout(7000)   # the flow and coverage read the live context
             if name == "mitigation":
                 pg.get_by_role("button", name="result", exact=True).click()
                 pg.wait_for_timeout(6000)
@@ -564,6 +567,23 @@ def s08b_agent_search(prs, A):
     footer(s, f"Snowflake Ontology Details page (#snowflake), run {A['run_date']}. Agent SQL: {A['sql']}.")
 
 
+def s08c_sense(prs, shots):
+    s = blank(prs)
+    slide_header(s, "Cortex Sense", "The context layer under the agents, bound to the Supply Chain domain")
+    picture_fit(s, shots["sense"], Inches(0.6), Inches(1.72), Inches(7.2), Inches(5.2))
+    text(s, Inches(7.95), Inches(1.85), Inches(4.78), Inches(4.9), [
+        ("WHAT IT READS", 9, True, BLUE, 10),
+        ("The supply-chain ontology views, the tables its concepts are represented by and the two ontology semantic views, on a weekly build.", 12, False, NAVY, 14),
+        ("WHAT IT GIVES AGENTS", 9, True, BLUE, 10),
+        ("Grounded context before they write SQL: what each table means, how it joins, example questions. "
+         "Ask with Sense draws that path for a question such as “which customers received a component lot?”", 12, False, NAVY, 14),
+        ("WHAT IT PROPOSES", 9, True, BLUE, 10),
+        ("New concepts and edits, as drafts in the domain. Nothing is published until a steward approves it.",
+         12, False, NAVY, 0),
+    ])
+    footer(s, "Cortex Sense pages (#sense, #sense-drafts, #sense-ask): live only, from the local app.")
+
+
 def s09_real(prs):
     s = blank(prs)
     slide_header(s, "Credibility", "What is real, and what is modelled")
@@ -669,6 +689,7 @@ def main():
     s07_library(prs, sc, X)
     s08_architecture(prs, X, network, shots)
     s08b_agent_search(prs, facts.agent_search())
+    s08c_sense(prs, shots)
     s09_real(prs)
     s10_ask(prs)
 

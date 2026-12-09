@@ -23,3 +23,6 @@ tools/.presales_shots/
 !client/public/data/
 
 .DS_Store
+
+# Native App target accounts (account URLs)
+native_app/accounts.local.json

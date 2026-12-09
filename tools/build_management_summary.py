@@ -100,7 +100,7 @@ def main():
     # ---- what was delivered ---------------------------------------------
     h1(doc, "What was delivered")
     body(doc,
-         "Three connected pieces of work, each independently usable.")
+         "Connected pieces of work, each independently usable.")
 
     rows = [
         ["1. Governed ontology",
@@ -118,7 +118,12 @@ def main():
          f"{X['systems']} systems, {X['lots']} lots, {X['deviating_lots']} with a deviation. "
          f"Answers which customers a bad lot reached.",
          "1 page"],
-        ["4. Publication",
+        ["4. Cortex Sense",
+         "A Cortex Sense context bound to the Supply Chain domain: it indexes the ontology views, the tables "
+         "the concepts are represented by and the semantic views, so agents get grounded context, and proposes "
+         "new concepts back to the domain as drafts for a steward. Shown live from the local app.",
+         "3 pages"],
+        ["5. Publication",
          "Documented public repository and a credential-free web build, so the work can be "
          "shared with customers and colleagues without granting Snowflake access.",
          "7 documents"],
