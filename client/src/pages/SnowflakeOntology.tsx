@@ -13,9 +13,9 @@ const SHOTS: { file: string; title: string; where: string; points: string[]; why
   {
     file: "11_bo_graph.png", title: "The Supply Chain domain graph", where: "Business Ontology → Graph",
     points: [
-      "21 concepts and 26 relationships, approved and active",
+      "24 concepts and 29 relationships, approved and active, filtered to the Supply Chain domain",
       "Hierarchy: Party → Customer and Supplier; Facility → Plant; Material Flow → Inbound, Outbound, Inter Plant",
-      "Business verbs as edges: supplies, ships to, fulfilled by, built at, installed at, produces",
+      "Business verbs as edges: supplies, ships to, fulfilled by, built at, installed at, produces; Action nodes act on Sales Order and Plant",
     ],
     why: "These are the relationships every page of this app walks to build the network, the ripple and the recovery plan.",
   },
@@ -28,16 +28,16 @@ const SHOTS: { file: string; title: string; where: string; points: string[]; why
     file: "12_bo_supplier.png", title: "Supplier: where a scenario starts", where: "Supplier node",
     points: [
       "Definition, type Entity, domain Supply Chain",
-      "Relationships: supplies → Plant, is a → Party, Component Lot supplied by → Supplier",
-      "Representation: VW_ONT_SUPPLIER, the view the app reads",
+      "Relationships: supplies → Plant and Material, is a → Party, Component Lot supplied by → Supplier; same as the enterprise Local Supplier",
+      "Representations: VW_ONT_SUPPLIER, the view the app reads, plus the enterprise golden supplier and quality views",
     ],
     why: "Hamamatsu is an instance; Supplier is the concept. The node points at the exact view that holds the suppliers.",
   },
   {
     file: "13_bo_plant.png", title: "Plant: where the ripple lands", where: "Plant node",
     points: [
-      "Seven connected concepts: Supplier, Equipment, Sales Order, System Serial in; Customer, Material Category, Facility out",
-      "Representation: VW_ONT_PLANT, the view the app reads",
+      "Connected concepts: Supplier, Equipment, Sales Order and the Create Planned Order action in; Customer, Material Category, Legal Entity and Facility out",
+      "Representations: capacity, buffer, operating rate and component cover, the objects the scenario engine reads",
     ],
     why: "Every relation the scenario uses to find exposed plants and customers is visible and governed here.",
   },
