@@ -17,6 +17,7 @@ VERDICTS = [
  ("multi_hop", "Same answer ($6,661,000 a month inbound) from the base semantic view."),
  ("number", "Same counts (5 plants, 8 customers, 6 suppliers) from the network data."),
  ("unknown", "Now searches the ontology before declining. Before, it declined without searching."),
+ ("decision", "Reads the governed Reassign Delivering Plant action and checks its four criteria: no approved recovery change request, so No. Before (the same agent before its decision rule, 15 Dec 2026): made no tool calls and couldn't decide."),
 ]
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "client/src/data/agent_search.json"

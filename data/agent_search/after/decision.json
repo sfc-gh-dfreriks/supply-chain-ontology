@@ -1,0 +1,13 @@
+{
+ "check": "decision",
+ "question": "Can we reassign sales order 4500225 item 10 to plant 2000 (Austin Fab) in S/4HANA right now? Give a yes or no decision and why. Do not change anything.",
+ "tools": [
+  "system_execute_sql",
+  "business_ontology",
+  "system_execute_sql",
+  "system_execute_sql",
+  "system_execute_sql",
+  "system_execute_sql"
+ ],
+ "answer": "No, you can't reassign it right now. The governed action Supply Chain.Reassign Delivering Plant is a YES only when all four of its criteria are met. The main one is an approved recovery change request, and I found no evidence that one exists for this order item. SO-4500225 (ICOS F160 Die Sorter, Infineon Technologies, $964,000) is open at plant 5000."
+}
