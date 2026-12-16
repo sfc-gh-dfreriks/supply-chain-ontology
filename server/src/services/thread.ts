@@ -44,7 +44,7 @@ export function threadSummary() {
   };
 }
 
-/** Supply Chain 360 operations pulse (gold layer), keyed to KG plant ids. */
+/** Supply Chain operations pulse (gold layer), keyed to KG plant ids. */
 export function operations() {
   return loadThread().operations;
 }

@@ -373,7 +373,7 @@ export function simulate(d: Disruption): ScenarioResult {
   // ---- dollar view ---------------------------------------------------------
   // Each impaired plant loses `impairment` of its order book for the exposed days.
   // Margin is lost on what is not built; what is built late pays 0.5%/day of order
-  // value, capped at 5% — the same penalty rule as Supply Chain 360.
+  // value, capped at 5% — the same penalty rule as Supply Chain.
   let lostMargin = 0, latePenalty = 0, ordersAtRisk = 0;
   const econ = new Map((net.economics ?? []).map((e) => [e.node_id, e]));
   for (const n of impaired.values()) {

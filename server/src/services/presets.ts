@@ -1,6 +1,6 @@
 /**
  * The fixed preset scenarios. Scenario Studio lists them after the live Supply
- * Chain 360 presets, and the domain-wide Ask Cortex runs every one of them.
+ * Chain presets, and the domain-wide Ask Cortex runs every one of them.
  */
 export const STATIC_PRESETS = [
   { id: "hurricane-austin", label: "Hurricane — Austin Fab offline",

@@ -322,7 +322,7 @@ def build_start_here(X, sc, network):
     bullet(
         doc,
         "Not a supply-chain analytics dashboard. For production orders, inventory "
-        "and logistics reporting, use SAP Supply Chain 360. This models disruption.",
+        "and logistics reporting, use SAP Supply Chain. This models disruption.",
     )
     bullet(
         doc,
@@ -844,7 +844,7 @@ def build_setup(X, sc, network):
         doc,
         ["Asset", "Where"],
         [
-            ["SAP Supply Chain 360", "Production supply-chain analytics — separate app, separate listing"],
+            ["SAP Supply Chain", "Production supply-chain analytics — separate app, separate listing"],
             ["SAP BDC data products explorer", "https://sfc-gh-dfreriks.github.io/sap-bdc-data-products/ — the catalog this domain was derived from"],
             ["This kit", "SAP Partnership Compass, Seismic"],
         ],

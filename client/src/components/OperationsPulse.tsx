@@ -5,7 +5,7 @@ import { AskCortex } from "./AskCortex";
 const money = (v: number) => (v >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1e3)}K`);
 
 /**
- * Supply Chain 360 operations, attached to the ontology's Plant nodes. Each plant
+ * Supply Chain operations, attached to the ontology's Plant nodes. Each plant
  * card links to the scenario it most needs, so the pulse is a starting point for
  * decisions rather than a second dashboard.
  */
@@ -19,7 +19,7 @@ export function OperationsPulse({ onNavigate }: { onNavigate?: (page: string) =>
     <section className="rounded-xl border border-sky-200 bg-gradient-to-br from-sky-50/60 via-white to-indigo-50/40 p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-slate-900">Operations pulse — from Supply Chain 360</h2>
+          <h2 className="text-base font-bold text-slate-900">Operations pulse — from Supply Chain</h2>
           <p className="text-xs text-slate-500">
             OTIF, late cost, operating rate, tool risk and component shortfall, read from the Sales Order, Plant and Equipment representations in Business Ontology.
             Order, tool and lot data is representative demo enrichment keyed to SAP master data.

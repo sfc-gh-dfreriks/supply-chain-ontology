@@ -168,7 +168,7 @@ apiRouter.post("/api/scenario/ask", wrapAsync(async (req, res) => {
 
 /** Preset scenarios, so the page opens on something meaningful. */
 apiRouter.get("/api/scenario/presets", wrap((_req, res) => {
-  // Live presets first: derived from Supply Chain 360 risk (failing tool, worst
+  // Live presets first: derived from Supply Chain risk (failing tool, worst
   // shortfall, rejected lot) by tools/export_ops_thread.py.
   res.json([
     ...operations().presets.map((p: any) => ({ ...p, source: "sc360" })),

@@ -87,9 +87,9 @@ ontology cannot answer. On the same Snowflake account it corresponds to
 `SAP_SUPPLY_CHAIN` and the `SAP_SUPPLY_CHAIN_360` semantic view (16 data
 products, 177 entities).
 
-### [`sfc-gh-dfreriks/supply-chain-360-public`](https://github.com/sfc-gh-dfreriks/supply-chain-360-public)
+### [`sfc-gh-dfreriks/sap-bdc-supply-chain-public`](https://github.com/sfc-gh-dfreriks/sap-bdc-supply-chain-public)
 
-> A static, no-login public build of the SAP BDC Supply Chain 360 dashboard,
+> A static, no-login public build of the SAP BDC Supply Chain dashboard,
 > deployed to GitHub Pages. Dashboards render from a point-in-time data snapshot
 > (no Snowflake connection, no credentials in the browser).
 
@@ -190,4 +190,4 @@ encoding reroute hours as a cost signal — are marked as such rather than attri
 | Which SAP data products exist and how do they relate? | the parent, `sap-bdc-data-products` |
 | Which supplier is late, and what is at risk, from an agent? | `supplychain_ontology_agent` |
 | What is my production, inventory and delivery performance? | `sap-bdc-supply-chain-360` |
-| Can I show that dashboard without credentials? | `supply-chain-360-public` |
+| Can I show that dashboard without credentials? | `sap-bdc-supply-chain-public` |
